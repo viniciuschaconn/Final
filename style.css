@@ -1,0 +1,108 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #c1d7ee;
+}
+
+/* Barra superior */
+.topo {
+    padding: 15px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* Conteúdo central */
+.conteudo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 70px;
+}
+
+.titulo {
+    font-size: 50px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+/* Caixa do formulário */
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    width: 400px;
+    align-items: center;
+}
+
+/* Inputs e botão */
+.formulario input,
+.formulario button {
+    width: 80%;
+    padding: 18px;
+    border: none;
+    border-radius: 40px; 
+    font-size: 18px;
+    background: black;
+    color: white;
+    text-align: center;
+}
+
+.formulario button {
+    width: 40%;
+    cursor: pointer;
+}
+
+.formulario button:hover {
+    background: #333;
+}
+
+
+
+
+/* Página interna estilo banner */
+.pagina {
+    background: #d4e5f5;
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* Topo */
+.topo {
+    padding: 15px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* Banner grande */
+.banner img {
+    width: 60%;      
+    max-width: 300px;
+    border-radius: 20px; 
+    display: block;
+    margin: 0 auto;  
+}
+
+
+
+
+/* Área dos botões */
+.botoes-area {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    margin-top: 80px;
+}
+
+.botoes-area button {
+    padding: 18px 40px;
+    border-radius: 40px;
+    border: 2px solid black;
+    background: transparent;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.botoes-area button:hover {
+    background: rgba(0,0,0,0.08);
+}

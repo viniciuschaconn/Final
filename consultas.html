@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>VidaPlus - Consultas Marcadas</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #8cb3d9;
+        padding: 20px;
+    }
+
+    h1 {
+        text-align: center;
+        color: #000;
+    }
+
+    .lista {
+        max-width: 900px;
+        margin: 20px auto;
+        display: grid;
+        gap: 12px;
+    }
+
+    .item {
+        background: #fff;
+        padding: 15px;
+        border-radius: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border: 1px solid #ccc;
+    }
+
+    small {
+        color: #555;
+    }
+
+    .delete-btn {
+        background: transparent;
+        border: none;
+        font-weight: bold;
+        color: darkred;
+        cursor: pointer;
+    }
+
+    .back-btn {
+        display: inline-block;
+        margin: 20px auto;
+        padding: 12px 30px;
+        background: #000;
+        color: #fff;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: bold;
+        width: fit-content;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Consultas Marcadas</h1>
+
+<div class="lista" id="listaConsultas"></div>
+
+<div style="text-align: center;">
+    <a href="pagina.html" class="back-btn">Voltar</a>
+</div>
+
+<script>
+    function carregarConsultas() {
+        try {
+            return JSON.parse(localStorage.getItem("vidaplus_consultas") || "[]");
+        } catch {
+            return [];
+        }
+    }
+
+    function salvarConsultas(lista) {
+        localStorage.setItem("vidaplus_consultas", JSON.stringify(lista));
+    }
+
+    function atualizarLista() {
+        const lista = carregarConsultas();
+        const div = document.getElementById("listaConsultas");
+
+        div.innerHTML = "";
+
+        if (lista.length === 0) {
+            div.innerHTML = "<p style='text-align:center;color:#333'>Nenhuma consulta marcada.</p>";
+            return;
+        }
+
+        lista.forEach((c, index) => {
+            const item = document.createElement("div");
+            item.className = "item";
+
+            item.innerHTML = `
+                <div>
+                    <strong>${c.nome}</strong><br>
+                    <small>${c.data} • ${c.hora}</small>
+                </div>
+            `;
+
+            const btn = document.createElement("button");
+            btn.className = "delete-btn";
+            btn.textContent = "Cancelar";
+            btn.onclick = () => {
+                if (confirm("Deseja cancelar essa consulta?")) {
+                    lista.splice(index, 1);
+                    salvarConsultas(lista);
+                    atualizarLista();
+                }
+            };
+
+            item.appendChild(btn);
+            div.appendChild(item);
+        });
+    }
+
+    document.addEventListener("DOMContentLoaded", atualizarLista);
+</script>
+
+</body>
+</html>
